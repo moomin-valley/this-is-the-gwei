@@ -1,0 +1,210 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Card from '../components/Card.astro';
+import Footer from '../components/Footer.astro';
+import platformsData from '../data/platforms.json';
+---
+
+<Layout title="Public Goods | this-is-the-gwei" description="Learn how to contribute to Ethereum and support public goods.">
+  <Navigation />
+  <main>
+    <div class="container">
+      <PageHeader 
+        title="Public Goods"
+        description="Support the infrastructure that powers the Ethereum ecosystem"
+      />
+      
+      <div class="content-section">
+        <div class="guide-grid">
+          <div class="guide-card">
+            <div class="guide-icon">◆</div>
+            <h2>What are Public Goods?</h2>
+            <p>
+              Public goods are resources that benefit everyone and are non-excludable and non-rivalrous. 
+              In the Ethereum ecosystem, this includes:
+            </p>
+            <ul>
+              <li>Core protocol development and research</li>
+              <li>Open-source tooling and libraries</li>
+              <li>Educational resources and documentation</li>
+              <li>Infrastructure that the entire ecosystem depends on</li>
+            </ul>
+            <p>
+              Unlike private goods, public goods are often underfunded because those who benefit 
+              don't directly pay for them. This is why mechanisms like quadratic funding and 
+              retroactive public goods funding are so important.
+            </p>
+          </div>
+          
+          <div class="guide-card">
+            <div class="guide-icon">⟡</div>
+            <h2>How to Contribute</h2>
+            <div class="contribute-methods">
+              <div class="method">
+                <h4>💰 Donate to Funding Rounds</h4>
+                <p>
+                  Participate in Gitcoin Grants, Optimism RetroPGF, or other quadratic funding 
+                  mechanisms. Your donation gets matched, amplifying your impact.
+                </p>
+              </div>
+              
+              <div class="method">
+                <h4>🏛️ Support Protocol Guild</h4>
+                <p>
+                  Fund Ethereum core developers directly through the collective funding mechanism 
+                  that distributes to contributors across all client teams.
+                </p>
+              </div>
+              
+              <div class="method">
+                <h4>📝 Apply for Grants</h4>
+                <p>
+                  If you're building public goods, apply for funding from the Ethereum Foundation 
+                  or ecosystem grants programs.
+                </p>
+              </div>
+              
+              <div class="method">
+                <h4>💻 Contribute Code</h4>
+                <p>
+                  Help maintain open-source projects, write documentation, report bugs, or 
+                  contribute to research.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="platforms-section">
+        <h2 class="platforms-title">Funding Platforms</h2>
+        <p class="platforms-subtitle">Discover where to donate or apply for public goods funding</p>
+        
+        <div class="platforms-grid">
+          {platformsData.map(platform => (
+            <Card 
+              name={platform.name}
+              url={platform.url}
+              description={platform.description}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  main {
+    min-height: 100vh;
+  }
+  
+  .content-section {
+    margin-bottom: var(--space-16);
+  }
+  
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: var(--space-6);
+  }
+  
+  .guide-card {
+    padding: var(--space-8);
+    background: var(--color-bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-lg);
+  }
+  
+  .guide-icon {
+    font-size: var(--text-3xl);
+    color: var(--color-accent-bright);
+    margin-bottom: var(--space-4);
+  }
+  
+  .guide-card h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: var(--space-4);
+  }
+  
+  .guide-card p {
+    font-size: var(--text-base);
+    line-height: 1.7;
+    margin-bottom: var(--space-4);
+  }
+  
+  .guide-card ul {
+    list-style: none;
+    margin-bottom: var(--space-4);
+  }
+  
+  .guide-card li {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    padding-left: var(--space-5);
+    margin-bottom: var(--space-2);
+    position: relative;
+  }
+  
+  .guide-card li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+  }
+  
+  .contribute-methods {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  
+  .method h4 {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: var(--space-2);
+  }
+  
+  .method p {
+    font-size: var(--text-sm);
+    margin-bottom: 0;
+  }
+  
+  .platforms-section {
+    padding-bottom: var(--space-16);
+  }
+  
+  .platforms-title {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: var(--space-2);
+  }
+  
+  .platforms-subtitle {
+    font-size: var(--text-base);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-8);
+  }
+  
+  .platforms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--space-6);
+  }
+  
+  @media (max-width: 768px) {
+    .guide-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

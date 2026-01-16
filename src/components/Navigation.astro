@@ -1,10 +1,12 @@
 ---
 const navLinks = [
-  { href: '#news', label: 'News' },
-  { href: '#tools', label: 'Tools' },
-  { href: '#public-goods', label: 'Public Goods' },
-  { href: '#showcase', label: 'Showcase' },
+  { href: '/news', label: 'News' },
+  { href: '/tools', label: 'Tools' },
+  { href: '/public-goods', label: 'Public Goods' },
+  { href: '/showcase', label: 'Showcase' },
 ];
+
+const currentPath = Astro.url.pathname;
 ---
 
 <header class="nav">
@@ -15,9 +17,14 @@ const navLinks = [
     
     <nav class="nav-links" id="nav-links">
       {navLinks.map(link => (
-        <a href={link.href} class="nav-link">{link.label}</a>
+        <a 
+          href={link.href} 
+          class:list={["nav-link", { active: currentPath === link.href }]}
+        >
+          {link.label}
+        </a>
       ))}
-      <a href="#contribute" class="btn btn-primary nav-cta">Contribute</a>
+      <a href="/contribute" class:list={["btn", "btn-primary", "nav-cta", { active: currentPath === '/contribute' }]}>Contribute</a>
     </nav>
     
     <button 
@@ -117,8 +124,13 @@ const navLinks = [
     color: var(--color-text);
   }
   
-  .nav-link:hover::after {
+  .nav-link:hover::after,
+  .nav-link.active::after {
     width: 100%;
+  }
+  
+  .nav-link.active {
+    color: var(--color-text);
   }
   
   .nav-cta {

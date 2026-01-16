@@ -1,0 +1,118 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Card from '../components/Card.astro';
+import Footer from '../components/Footer.astro';
+import toolsData from '../data/tools.json';
+
+// Group tools by category
+const categories = [...new Set(toolsData.map(tool => tool.category))];
+---
+
+<Layout title="Tools | this-is-the-gwei" description="Essential developer tools and libraries for building on Ethereum.">
+  <Navigation />
+  <main>
+    <div class="container">
+      <PageHeader 
+        title="Developer Tools"
+        description="Essential tools and libraries for building on Ethereum"
+      />
+      
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        {categories.map(category => (
+          <button class="filter-btn" data-filter={category}>{category}</button>
+        ))}
+      </div>
+      
+      <div class="tools-grid">
+        {toolsData.map(tool => (
+          <div class="tool-item" data-category={tool.category}>
+            <Card 
+              name={tool.name}
+              url={tool.url}
+              description={tool.description}
+              category={tool.category}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const toolItems = document.querySelectorAll('.tool-item');
+  
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-filter');
+      
+      // Update active state
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      
+      // Filter items
+      toolItems.forEach(item => {
+        const category = item.getAttribute('data-category');
+        if (filter === 'all' || category === filter) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  main {
+    min-height: 100vh;
+  }
+  
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    justify-content: center;
+    margin-bottom: var(--space-10);
+  }
+  
+  .filter-btn {
+    padding: var(--space-2) var(--space-4);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    background: var(--color-bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+  
+  .filter-btn:hover {
+    color: var(--color-text);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .filter-btn.active {
+    color: var(--color-text);
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+  
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--space-6);
+    padding-bottom: var(--space-16);
+  }
+  
+  .tool-item {
+    transition: opacity var(--transition-base);
+  }
+</style>

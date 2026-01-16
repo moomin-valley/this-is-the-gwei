@@ -1,6 +1,9 @@
 # Dependencies
 node_modules/
 
+# Documents
+docs/
+
 # Build output
 dist/
 

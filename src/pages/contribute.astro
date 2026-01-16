@@ -1,0 +1,391 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Footer from '../components/Footer.astro';
+
+const githubUrl = 'https://github.com/your-username/this-is-the-gwei';
+---
+
+<Layout title="Contribute | this-is-the-gwei" description="Learn how to contribute to this-is-the-gwei through GitHub.">
+  <Navigation />
+  <main>
+    <div class="container">
+      <PageHeader 
+        title="Contribute"
+        description="Help grow the Ethereum community portal"
+      />
+      
+      <div class="contribute-content">
+        <div class="intro-card">
+          <div class="github-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.341-3.369-1.341-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z" fill="currentColor"/>
+            </svg>
+          </div>
+          <h2>Open Source & Community-Driven</h2>
+          <p>
+            this-is-the-gwei is open source. Anyone can add their tools, projects, 
+            or resources through a GitHub pull request. No gatekeeping—just submit a PR 
+            and we'll review it.
+          </p>
+          <div class="intro-actions">
+            <a href={githubUrl} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.341-3.369-1.341-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z" fill="currentColor"/>
+              </svg>
+              <span>View on GitHub</span>
+            </a>
+          </div>
+        </div>
+        
+        <div class="steps-section">
+          <h2>How to Contribute</h2>
+          
+          <div class="steps">
+            <div class="step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h3>Fork the Repository</h3>
+                <p>Create your own copy of the project on GitHub by clicking the "Fork" button.</p>
+              </div>
+            </div>
+            
+            <div class="step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h3>Add Your Content</h3>
+                <p>Edit the relevant JSON file in the <code>src/data/</code> directory:</p>
+                <ul>
+                  <li><code>tools.json</code> — Developer tools and libraries</li>
+                  <li><code>platforms.json</code> — Public goods funding platforms</li>
+                  <li><code>projects.json</code> — Community projects</li>
+                </ul>
+              </div>
+            </div>
+            
+            <div class="step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h3>Submit a Pull Request</h3>
+                <p>Open a PR with your additions. We'll review it and merge if everything looks good!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="schema-section">
+          <h2>Data Schema</h2>
+          <p class="schema-intro">Follow these formats when adding new entries:</p>
+          
+          <div class="schema-grid">
+            <div class="schema-card">
+              <h3>Tools</h3>
+              <pre><code>{`{
+  "name": "Tool Name",
+  "url": "https://...",
+  "description": "Brief description",
+  "category": "Development"
+}`}</code></pre>
+              <p class="schema-note">Categories: Development, Frontend, Library, Contracts, Infrastructure, Testing, Payments</p>
+            </div>
+            
+            <div class="schema-card">
+              <h3>Platforms</h3>
+              <pre><code>{`{
+  "name": "Platform Name",
+  "url": "https://...",
+  "description": "Brief description"
+}`}</code></pre>
+            </div>
+            
+            <div class="schema-card">
+              <h3>Projects</h3>
+              <pre><code>{`{
+  "name": "Project Name",
+  "url": "https://...",
+  "description": "Brief description",
+  "category": "Analytics"
+}`}</code></pre>
+              <p class="schema-note">Categories: Analytics, Education, Community, Media, DeFi, NFT, Infrastructure, DAO</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="guidelines-section">
+          <h2>Guidelines</h2>
+          
+          <div class="guidelines-grid">
+            <div class="guideline do">
+              <h3>✓ Do</h3>
+              <ul>
+                <li>Submit Ethereum-related content only</li>
+                <li>Ensure URLs are correct and working</li>
+                <li>Keep descriptions concise (1-2 sentences)</li>
+                <li>Use valid JSON formatting</li>
+              </ul>
+            </div>
+            
+            <div class="guideline dont">
+              <h3>✗ Don't</h3>
+              <ul>
+                <li>Submit duplicate entries</li>
+                <li>Add promotional or marketing content</li>
+                <li>Include broken or dead links</li>
+                <li>Submit unrelated projects</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  main {
+    min-height: 100vh;
+  }
+  
+  .contribute-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding-bottom: var(--space-16);
+  }
+  
+  .intro-card {
+    text-align: center;
+    padding: var(--space-10);
+    background: var(--color-bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-12);
+  }
+  
+  .github-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    background: var(--color-bg-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-lg);
+    color: var(--color-text);
+    margin-bottom: var(--space-6);
+  }
+  
+  .intro-card h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: var(--space-4);
+  }
+  
+  .intro-card p {
+    font-size: var(--text-lg);
+    max-width: 600px;
+    margin: 0 auto var(--space-6);
+  }
+  
+  .intro-actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-4);
+  }
+  
+  .steps-section,
+  .schema-section,
+  .guidelines-section {
+    margin-bottom: var(--space-12);
+  }
+  
+  .steps-section h2,
+  .schema-section h2,
+  .guidelines-section h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: var(--space-6);
+  }
+  
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  
+  .step {
+    display: flex;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    background: var(--color-bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-lg);
+  }
+  
+  .step-number {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--color-accent);
+    color: white;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    border-radius: var(--radius-full);
+  }
+  
+  .step-content h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: var(--space-2);
+  }
+  
+  .step-content p {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-3);
+  }
+  
+  .step-content ul {
+    list-style: none;
+  }
+  
+  .step-content li {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    padding-left: var(--space-4);
+    margin-bottom: var(--space-1);
+    position: relative;
+  }
+  
+  .step-content li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+  }
+  
+  .step-content code {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    padding: var(--space-1) var(--space-2);
+    background: rgba(123, 63, 228, 0.15);
+    color: var(--color-accent-bright);
+    border-radius: var(--radius-sm);
+  }
+  
+  .schema-intro {
+    font-size: var(--text-base);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-6);
+  }
+  
+  .schema-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-4);
+  }
+  
+  .schema-card {
+    padding: var(--space-5);
+    background: var(--color-bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-lg);
+  }
+  
+  .schema-card h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: var(--space-3);
+  }
+  
+  .schema-card pre {
+    background: var(--color-bg-elevated);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    overflow-x: auto;
+    margin-bottom: var(--space-3);
+  }
+  
+  .schema-card code {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+  
+  .schema-note {
+    font-size: var(--text-xs);
+    color: var(--color-text-dim);
+  }
+  
+  .guidelines-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+  }
+  
+  .guideline {
+    padding: var(--space-6);
+    background: var(--color-bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-lg);
+  }
+  
+  .guideline h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    margin-bottom: var(--space-4);
+  }
+  
+  .guideline.do h3 {
+    color: var(--color-success);
+  }
+  
+  .guideline.dont h3 {
+    color: var(--color-warning);
+  }
+  
+  .guideline ul {
+    list-style: none;
+  }
+  
+  .guideline li {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-2);
+    padding-left: var(--space-4);
+    position: relative;
+  }
+  
+  .guideline.do li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--color-success);
+  }
+  
+  .guideline.dont li::before {
+    content: '✗';
+    position: absolute;
+    left: 0;
+    color: var(--color-warning);
+  }
+  
+  @media (max-width: 640px) {
+    .guidelines-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

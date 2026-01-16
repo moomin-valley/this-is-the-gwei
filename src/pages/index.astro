@@ -2,23 +2,161 @@
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
 import Hero from '../components/Hero.astro';
-import NewsSection from '../components/NewsSection.astro';
-import ToolsSection from '../components/ToolsSection.astro';
-import PublicGoodsSection from '../components/PublicGoodsSection.astro';
-import ShowcaseSection from '../components/ShowcaseSection.astro';
-import ContributeSection from '../components/ContributeSection.astro';
+import SectionPreview from '../components/SectionPreview.astro';
 import Footer from '../components/Footer.astro';
+
+import newsData from '../data/news.json';
+import toolsData from '../data/tools.json';
+import platformsData from '../data/platforms.json';
+import projectsData from '../data/projects.json';
+
+const sections = [
+  {
+    title: 'News',
+    description: 'Stay updated with the latest developments from across the Ethereum ecosystem.',
+    href: '/news',
+    icon: '📰',
+    count: newsData.length,
+    countLabel: 'articles'
+  },
+  {
+    title: 'Tools',
+    description: 'Discover essential developer tools and libraries for building on Ethereum.',
+    href: '/tools',
+    icon: '🛠️',
+    count: toolsData.length,
+    countLabel: 'tools'
+  },
+  {
+    title: 'Public Goods',
+    description: 'Learn how to contribute to Ethereum and find funding opportunities.',
+    href: '/public-goods',
+    icon: '🌱',
+    count: platformsData.length,
+    countLabel: 'platforms'
+  },
+  {
+    title: 'Showcase',
+    description: 'Explore projects and resources built by the Ethereum community.',
+    href: '/showcase',
+    icon: '✨',
+    count: projectsData.length,
+    countLabel: 'projects'
+  }
+];
 ---
 
 <Layout>
   <Navigation />
   <main>
     <Hero />
-    <NewsSection />
-    <ToolsSection />
-    <PublicGoodsSection />
-    <ShowcaseSection />
-    <ContributeSection />
+    
+    <section class="sections-hub section">
+      <div class="container">
+        <div class="hub-header">
+          <h2 class="section-title">Explore the Ecosystem</h2>
+          <p class="section-subtitle">
+            Navigate through curated resources for the Ethereum community
+          </p>
+        </div>
+        
+        <div class="sections-grid">
+          {sections.map(section => (
+            <SectionPreview
+              title={section.title}
+              description={section.description}
+              href={section.href}
+              icon={section.icon}
+              count={section.count}
+              countLabel={section.countLabel}
+            />
+          ))}
+        </div>
+        
+        <div class="contribute-cta">
+          <div class="cta-content">
+            <div class="cta-icon">🤝</div>
+            <div class="cta-text">
+              <h3>Want to contribute?</h3>
+              <p>Add your tools, projects, or resources through a GitHub pull request.</p>
+            </div>
+          </div>
+          <a href="/contribute" class="btn btn-primary">
+            <span>Learn How</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
   <Footer />
 </Layout>
+
+<style>
+  .sections-hub {
+    background: var(--color-bg-elevated);
+  }
+  
+  .hub-header {
+    text-align: center;
+    margin-bottom: var(--space-12);
+  }
+  
+  .sections-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+    margin-bottom: var(--space-12);
+  }
+  
+  .contribute-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding: var(--space-6) var(--space-8);
+    background: var(--color-bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-lg);
+  }
+  
+  .cta-content {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+  }
+  
+  .cta-icon {
+    font-size: var(--text-3xl);
+  }
+  
+  .cta-text h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: var(--space-1);
+  }
+  
+  .cta-text p {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  
+  @media (max-width: 768px) {
+    .sections-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .contribute-cta {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .cta-content {
+      flex-direction: column;
+    }
+  }
+</style>
