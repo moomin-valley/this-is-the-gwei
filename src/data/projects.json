@@ -1,0 +1,32 @@
+[
+  {
+    "name": "L2Beat",
+    "url": "https://l2beat.com",
+    "description": "Analytics and research platform tracking the state of Layer 2 scaling solutions.",
+    "category": "Analytics"
+  },
+  {
+    "name": "ethereum.org",
+    "url": "https://ethereum.org",
+    "description": "The official community-driven resource for learning about Ethereum.",
+    "category": "Education"
+  },
+  {
+    "name": "ETHGlobal",
+    "url": "https://ethglobal.com",
+    "description": "World's largest Ethereum hackathon series, building the future of web3 together.",
+    "category": "Community"
+  },
+  {
+    "name": "DefiLlama",
+    "url": "https://defillama.com",
+    "description": "Open and transparent DeFi TVL and analytics platform.",
+    "category": "Analytics"
+  },
+  {
+    "name": "Week in Ethereum News",
+    "url": "https://weekinethereumnews.com",
+    "description": "Weekly newsletter covering the latest Ethereum ecosystem developments.",
+    "category": "Media"
+  }
+]

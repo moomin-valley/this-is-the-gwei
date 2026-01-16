@@ -1,0 +1,26 @@
+---
+import Card from './Card.astro';
+import toolsData from '../data/tools.json';
+---
+
+<section id="tools" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Developer Tools</h2>
+      <p class="section-subtitle">
+        Essential tools and libraries for building on Ethereum
+      </p>
+    </div>
+    
+    <div class="card-grid">
+      {toolsData.map(tool => (
+        <Card 
+          name={tool.name}
+          url={tool.url}
+          description={tool.description}
+          category={tool.category}
+        />
+      ))}
+    </div>
+  </div>
+</section>

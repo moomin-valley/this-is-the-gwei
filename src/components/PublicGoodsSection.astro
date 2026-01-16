@@ -1,0 +1,148 @@
+---
+import Card from './Card.astro';
+import platformsData from '../data/platforms.json';
+---
+
+<section id="public-goods" class="section public-goods-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Public Goods</h2>
+      <p class="section-subtitle">
+        Support the infrastructure that powers the Ethereum ecosystem
+      </p>
+    </div>
+    
+    <div class="guide-content">
+      <div class="guide-card">
+        <div class="guide-icon">◆</div>
+        <h3>What are Public Goods?</h3>
+        <p>
+          Public goods are resources that benefit everyone and are non-excludable and non-rivalrous. 
+          In Ethereum, this includes core protocol development, open-source tooling, educational resources, 
+          and infrastructure that the entire ecosystem depends on.
+        </p>
+      </div>
+      
+      <div class="guide-card">
+        <div class="guide-icon">⟡</div>
+        <h3>How to Contribute</h3>
+        <ul class="contribute-list">
+          <li>
+            <strong>Donate to funding rounds</strong> — Participate in Gitcoin Grants, Optimism RetroPGF, 
+            or other quadratic funding mechanisms to amplify your impact.
+          </li>
+          <li>
+            <strong>Support Protocol Guild</strong> — Fund Ethereum core developers directly through 
+            the collective funding mechanism.
+          </li>
+          <li>
+            <strong>Apply for grants</strong> — If you're building public goods, apply for funding 
+            from the Ethereum Foundation or ecosystem grants programs.
+          </li>
+          <li>
+            <strong>Contribute code</strong> — Help maintain open-source projects, write documentation, 
+            or report bugs.
+          </li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="platforms-header">
+      <h3>Funding Platforms</h3>
+      <p>Discover where to donate or apply for public goods funding</p>
+    </div>
+    
+    <div class="card-grid">
+      {platformsData.map(platform => (
+        <Card 
+          name={platform.name}
+          url={platform.url}
+          description={platform.description}
+        />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .public-goods-section {
+    background: var(--color-bg-elevated);
+  }
+  
+  .guide-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--space-6);
+    margin-bottom: var(--space-16);
+  }
+  
+  .guide-card {
+    padding: var(--space-8);
+    background: var(--color-bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-lg);
+  }
+  
+  .guide-icon {
+    font-size: var(--text-2xl);
+    color: var(--color-accent-bright);
+    margin-bottom: var(--space-4);
+  }
+  
+  .guide-card h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: var(--space-4);
+  }
+  
+  .guide-card p {
+    font-size: var(--text-sm);
+    line-height: 1.7;
+  }
+  
+  .contribute-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  
+  .contribute-list li {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    padding-left: var(--space-5);
+    position: relative;
+  }
+  
+  .contribute-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+  }
+  
+  .contribute-list strong {
+    color: var(--color-text);
+    font-weight: 500;
+  }
+  
+  .platforms-header {
+    margin-bottom: var(--space-8);
+  }
+  
+  .platforms-header h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: var(--space-2);
+  }
+  
+  .platforms-header p {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+</style>

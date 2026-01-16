@@ -1,0 +1,50 @@
+[
+  {
+    "name": "x402",
+    "url": "https://github.com/base-org/x402",
+    "description": "Monetize API endpoints with native crypto payments. Built by the Base team.",
+    "category": "Payments"
+  },
+  {
+    "name": "Foundry",
+    "url": "https://book.getfoundry.sh",
+    "description": "Blazing fast, portable and modular toolkit for Ethereum application development.",
+    "category": "Development"
+  },
+  {
+    "name": "Hardhat",
+    "url": "https://hardhat.org",
+    "description": "Ethereum development environment for professionals. Compile, test, debug & deploy.",
+    "category": "Development"
+  },
+  {
+    "name": "wagmi",
+    "url": "https://wagmi.sh",
+    "description": "Type-safe React hooks for Ethereum. Build frontends with confidence.",
+    "category": "Frontend"
+  },
+  {
+    "name": "viem",
+    "url": "https://viem.sh",
+    "description": "TypeScript interface for Ethereum. Lightweight, type-safe, and performant.",
+    "category": "Library"
+  },
+  {
+    "name": "Rainbow Kit",
+    "url": "https://rainbowkit.com",
+    "description": "The best way to connect a wallet. Beautiful, customizable, responsive.",
+    "category": "Frontend"
+  },
+  {
+    "name": "OpenZeppelin Contracts",
+    "url": "https://openzeppelin.com/contracts",
+    "description": "Battle-tested library of secure, reusable smart contracts.",
+    "category": "Contracts"
+  },
+  {
+    "name": "Tenderly",
+    "url": "https://tenderly.co",
+    "description": "Ethereum developer platform for real-time monitoring, alerting, and debugging.",
+    "category": "Infrastructure"
+  }
+]

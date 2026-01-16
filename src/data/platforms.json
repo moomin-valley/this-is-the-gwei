@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Gitcoin",
+    "url": "https://gitcoin.co",
+    "description": "Decentralized funding platform using quadratic funding to support open source projects and public goods."
+  },
+  {
+    "name": "Giveth",
+    "url": "https://giveth.io",
+    "description": "Building the future of giving. Donate to verified projects and earn GIV tokens for your contributions."
+  },
+  {
+    "name": "Octant",
+    "url": "https://octant.build",
+    "description": "Golem Foundation's experiment in participatory public goods funding through staking rewards."
+  },
+  {
+    "name": "Protocol Guild",
+    "url": "https://protocol-guild.readthedocs.io",
+    "description": "Collective funding mechanism for Ethereum core protocol contributors across all client teams."
+  },
+  {
+    "name": "Optimism RetroPGF",
+    "url": "https://app.optimism.io/retropgf",
+    "description": "Retroactive public goods funding that rewards projects for the impact they've already created."
+  },
+  {
+    "name": "Ethereum Foundation Grants",
+    "url": "https://ethereum.org/en/community/grants",
+    "description": "Official grants from the Ethereum Foundation supporting ecosystem development and research."
+  }
+]
