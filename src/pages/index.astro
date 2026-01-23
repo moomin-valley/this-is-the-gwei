@@ -6,8 +6,6 @@ import SectionPreview from '../components/SectionPreview.astro';
 import Footer from '../components/Footer.astro';
 
 import newsData from '../data/news.json';
-import toolsData from '../data/tools.json';
-import platformsData from '../data/platforms.json';
 import projectsData from '../data/projects.json';
 
 const sections = [
@@ -18,22 +16,6 @@ const sections = [
     icon: '📰',
     count: newsData.length,
     countLabel: 'articles'
-  },
-  {
-    title: 'Tools',
-    description: 'Discover essential developer tools and libraries for building on Ethereum.',
-    href: '/tools',
-    icon: '🛠️',
-    count: toolsData.length,
-    countLabel: 'tools'
-  },
-  {
-    title: 'Public Goods',
-    description: 'Learn how to contribute to Ethereum and find funding opportunities.',
-    href: '/public-goods',
-    icon: '🌱',
-    count: platformsData.length,
-    countLabel: 'platforms'
   },
   {
     title: 'Showcase',
